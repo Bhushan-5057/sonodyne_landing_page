@@ -82,7 +82,7 @@ export function ProductStackCard({
           {product.title}
         </h3>
 
-        <p className="mt-3 line-clamp-3 text-sm leading-6 text-white/72 md:text-[15px]">
+        <p className="mt-3 line-clamp-3 text-sm leading-6 text-white dark:text-white/72 md:text-[15px]">
           {product.description}
         </p>
 
