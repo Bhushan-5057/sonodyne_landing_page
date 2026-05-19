@@ -16,7 +16,7 @@ export function Newsletter() {
           <div className="absolute inset-0 bg-radial-blue opacity-70" />
           <div className="relative mx-auto max-w-3xl">
             <p className="section-kicker">Newsletter</p>
-            <h2 className="mt-4 font-display text-[clamp(2.25rem,4.5vw,4.25rem)] font-bold leading-[1.02]">
+            <h2 className="section-title">
               Hear new launches first.
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-ink/68 dark:text-white/68">

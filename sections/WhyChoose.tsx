@@ -24,7 +24,7 @@ export function WhyChoose() {
               transition={{ delay: index * 0.06 }}
             >
               <feature.icon className="text-4xl text-royal transition group-hover:scale-110" />
-              <h3 className="mt-8 font-display text-2xl font-bold">{feature.title}</h3>
+              <h3 className="mt-7 text-xl font-bold md:text-[1.35rem]">{feature.title}</h3>
               <p className="mt-4 text-sm leading-7 text-ink/63 dark:text-white/63">{feature.description}</p>
             </motion.article>
           ))}

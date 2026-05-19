@@ -23,8 +23,15 @@ const config: Config = {
         mist: "#EAF4F9"
       },
       fontFamily: {
-        sans: ["var(--font-helvetica)", "Helvetica Neue", "Arial", "sans-serif"],
-        display: ["var(--font-helvetica-condensed)", "Helvetica Neue Condensed", "Helvetica Neue", "Arial Narrow", "Arial", "sans-serif"]
+        sans: ["var(--font-lato)", "sans-serif"],
+
+        display: ["var(--font-playfair)", "serif"],
+
+        modern: ["var(--font-alan)", "sans-serif"],
+
+        body: ["var(--font-rubik)", "sans-serif"],
+
+        accent: ["var(--font-josefin)", "sans-serif"],
       },
       boxShadow: {
         glow: "0 18px 42px rgba(0, 153, 215, 0.22)",

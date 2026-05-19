@@ -24,10 +24,10 @@ export function ExperienceSound() {
           transition={{ duration: 0.8 }}
         >
           <p className="section-kicker">Experience Sound</p>
-          <h2 className="mt-5 font-display text-[clamp(2.4rem,5.4vw,5.2rem)] font-bold leading-[1]">
+          <h2 className="section-title max-w-4xl">
             Feel the room become the instrument.
           </h2>
-          <p className="mt-7 max-w-2xl text-lg leading-8 text-ink/72 dark:text-white/72">
+          <p className="mt-6 max-w-2xl text-base leading-7 text-ink/72 dark:text-white/72 md:text-lg md:leading-8">
             A cinematic full-width moment built for depth, impact, and the quiet tension before the first note lands.
           </p>
         </motion.div>

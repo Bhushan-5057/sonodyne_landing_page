@@ -14,7 +14,7 @@ export function BrandStory() {
             <p className="section-kicker">Brand Story</p>
             <h2 className="section-title">50 Years of Audio Excellence</h2>
           </motion.div>
-          <motion.p variants={fadeUp} className="max-w-2xl text-lg leading-8 text-ink/68 dark:text-white/68">
+          <motion.p variants={fadeUp} className="max-w-2xl text-base leading-7 text-ink/68 dark:text-white/68 md:text-lg md:leading-8">
             Sonodyne has shaped Indian listening across homes, studios, auditoriums, and cinemas. This landing experience translates that legacy into a cleaner, faster, more tactile digital presence.
           </motion.p>
         </motion.div>
@@ -29,7 +29,7 @@ export function BrandStory() {
               viewport={smoothViewport}
               transition={{ delay: index * 0.08 }}
             >
-              <span className="font-display text-4xl font-bold text-ink dark:text-white">{item}</span>
+              <span className="text-3xl font-bold text-ink dark:text-white md:text-[2rem]">{item}</span>
               <p className="mt-5 text-sm leading-6 text-ink/62 dark:text-white/62">
                 A chapter in acoustic craft, from foundational engineering to modern immersive sound systems.
               </p>

@@ -29,7 +29,7 @@ export function ProductCard({ product, large = false }: ProductCardProps) {
         <p className="text-sm font-bold uppercase tracking-[0.24em] text-white opacity-0 transition duration-300 group-hover:opacity-100">
           {product.category}
         </p>
-        <h3 className="mt-2 uppercase max-w-sm font-display text-lg font-bold leading-none md:text-sm text-white tracking-[0.24em]">{product.title}</h3>
+        <h3 className="mt-2 uppercase max-w-sm text-lg font-bold leading-none md:text-sm text-white tracking-[0.24em]">{product.title}</h3>
       </div>
     </motion.article>
   );
