@@ -75,7 +75,7 @@ export default function RootLayout({
         ${rubik.variable}
       `}
     >
-      <body>
+      <body suppressHydrationWarning>
         <SmoothScroll />
         {children}
       </body>

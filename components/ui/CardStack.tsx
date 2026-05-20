@@ -199,8 +199,7 @@ export function CardStack<T extends CardStackItem>({
   };
 
   return (
-    <div
-      className={cn("relative overflow-hidden", className)}
+    <div className={cn("relative overflow-visible md:overflow-hidden", className)}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -212,7 +211,7 @@ export function CardStack<T extends CardStackItem>({
         aria-label={ariaLabel}
         aria-roledescription="carousel"
         onKeyDown={handleKeyDown}
-        className="relative mx-auto w-full max-w-[1500px] outline-none"
+        className="product-stack-stage relative mx-auto w-full max-w-[1500px] outline-none"
         style={{
           height: layout.stageHeight,
           perspective:
@@ -284,8 +283,8 @@ export function CardStack<T extends CardStackItem>({
                 whileHover={
                   active && !reducedMotion
                     ? {
-                        y: "calc(-50% - 12px)",
-                      }
+                      y: "calc(-50% - 12px)",
+                    }
                     : undefined
                 }
               >
@@ -304,17 +303,17 @@ export function CardStack<T extends CardStackItem>({
         </AnimatePresence>
       </div>
 
-      <div className="absolute inset-x-0 bottom-2 z-[60] flex items-center justify-center gap-3 md:bottom-5">
+      <div className="absolute inset-x-2 top-1/2 z-[80] flex -translate-y-1/2 items-center justify-between md:inset-x-0 md:top-auto md:bottom-5 md:translate-y-0 md:justify-center md:gap-3">
         <button
           type="button"
           aria-label="Previous"
           onClick={() => move(-1)}
-          className="grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-white/80 text-lg text-black shadow-xl backdrop-blur-xl transition hover:scale-105 hover:bg-royal hover:text-white dark:bg-white/10 dark:text-white"
+          className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/80 text-lg text-black shadow-xl backdrop-blur-xl transition hover:scale-105 hover:bg-royal hover:text-white dark:bg-white/10 dark:text-white md:h-11 md:w-11"
         >
           <FiChevronLeft />
         </button>
 
-        <div className="flex items-center gap-2 rounded-full bg-white/75 px-3 py-2 shadow-xl backdrop-blur-xl dark:bg-white/10">
+        <div className="hidden items-center gap-2 md:flex">
           {items.map((item, index) => (
             <button
               key={item.id}
@@ -335,7 +334,7 @@ export function CardStack<T extends CardStackItem>({
           type="button"
           aria-label="Next"
           onClick={() => move(1)}
-          className="grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-white/80 text-lg text-black shadow-xl backdrop-blur-xl transition hover:scale-105 hover:bg-royal hover:text-white dark:bg-white/10 dark:text-white"
+          className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/80 text-lg text-black shadow-xl backdrop-blur-xl transition hover:scale-105 hover:bg-royal hover:text-white dark:bg-white/10 dark:text-white md:h-11 md:w-11"
         >
           <FiChevronRight />
         </button>

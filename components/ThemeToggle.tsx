@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { FiMoon, FiSun } from "react-icons/fi";
 import { cn } from "@/lib/utils";
 
@@ -8,25 +8,48 @@ type ThemeToggleProps = {
   className?: string;
 };
 
-function getInitialDarkTheme() {
-  if (typeof window === "undefined") {
-    return false;
-  }
+const themeChangeEvent = "sonodyne-theme-change";
 
+function getPreferredDarkTheme() {
   const storedTheme = window.localStorage.getItem("sonodyne-theme");
-  return storedTheme ? storedTheme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  return storedTheme
+    ? storedTheme === "dark"
+    : window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+
+function getServerThemeSnapshot() {
+  return false;
+}
+
+function subscribeToThemeChanges(callback: () => void) {
+  window.addEventListener(themeChangeEvent, callback);
+  window.addEventListener("storage", callback);
+
+  return () => {
+    window.removeEventListener(themeChangeEvent, callback);
+    window.removeEventListener("storage", callback);
+  };
+}
+
+function storeThemePreference(dark: boolean) {
+  document.documentElement.classList.toggle("dark", dark);
+  window.localStorage.setItem("sonodyne-theme", dark ? "dark" : "light");
+  window.dispatchEvent(new Event(themeChangeEvent));
 }
 
 export function ThemeToggle({ className }: ThemeToggleProps) {
-  const [dark, setDark] = useState(getInitialDarkTheme);
+  const dark = useSyncExternalStore(
+    subscribeToThemeChanges,
+    getPreferredDarkTheme,
+    getServerThemeSnapshot
+  );
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
-    window.localStorage.setItem("sonodyne-theme", dark ? "dark" : "light");
   }, [dark]);
 
   const toggleTheme = () => {
-    setDark((current) => !current);
+    storeThemePreference(!dark);
   };
 
   return (
@@ -42,8 +65,18 @@ export function ThemeToggle({ className }: ThemeToggleProps) {
       )}
     >
       <span className="relative grid h-5 w-5 place-items-center overflow-hidden">
-        <FiSun className={cn("absolute transition duration-300", dark ? "-translate-y-6 opacity-0" : "translate-y-0 opacity-100")} />
-        <FiMoon className={cn("absolute transition duration-300", dark ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0")} />
+        <FiSun
+          className={cn(
+            "absolute transition duration-300",
+            dark ? "-translate-y-6 opacity-0" : "translate-y-0 opacity-100"
+          )}
+        />
+        <FiMoon
+          className={cn(
+            "absolute transition duration-300",
+            dark ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+          )}
+        />
       </span>
     </button>
   );

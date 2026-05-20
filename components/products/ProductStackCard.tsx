@@ -32,8 +32,8 @@ export function ProductStackCard({
     <motion.article
       aria-label={product.title}
       className={cn(
-        "group relative overflow-hidden shadow-[0_30px_90px_rgba(0,0,0,.24)]",
-        "aspect-[1.90/1]",
+        "group relative overflow-hidden",
+       "aspect-[1/1.08] xs:aspect-[1/1] sm:aspect-[1.2/1] md:aspect-[1.5/1] lg:aspect-[1.9/1]",
         active
           ? "border-cyan-400/50"
           : "border-white/10"
@@ -69,26 +69,26 @@ export function ProductStackCard({
 
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(0,174,255,.22),transparent_40%)]" />
 
-      <div className="absolute inset-x-5 top-5 flex items-center justify-between">
-        <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.22em] text-white backdrop-blur-xl">
+      <div className="absolute inset-x-3 top-3 z-20 flex items-center justify-between gap-2 sm:inset-x-5 sm:top-5">
+       <span className="max-w-[78%] truncate rounded-full border border-white/15 bg-white/10 px-2 py-[5px] text-[9px] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-xl sm:max-w-full sm:px-3 sm:text-[11px] sm:tracking-[0.18em]">
           {product.tag}
         </span>
 
         <span className="h-2.5 w-2.5 rounded-full bg-cyan-400 shadow-[0_0_20px_rgba(34,211,238,.95)]" />
       </div>
 
-      <div className="absolute bottom-0 left-0 z-10 flex h-full w-full max-w-[58%] flex-col justify-end p-5 sm:p-7">
-        <h3 className="text-2xl font-black uppercase leading-[1] tracking-[0.08em] text-white md:text-3xl">
+      <div className="absolute bottom-0 left-0 top-[2.7rem] z-10 flex w-full max-w-[88%] flex-col justify-end p-3 sm:top-[3.1rem] sm:max-w-[72%] sm:p-5 md:max-w-[58%] md:p-7">
+       <h3 className="line-clamp-2 break-words text-[15px] font-black uppercase leading-[1.1] tracking-[0.025em] text-white sm:text-2xl sm:tracking-[0.05em] md:text-3xl">
           {product.title}
         </h3>
 
-        <p className="mt-3 line-clamp-3 text-sm leading-6 text-white dark:text-white/72 md:text-[15px]">
+       <p className="mt-1 line-clamp-2 text-[11px] leading-[1.35] text-white dark:text-white/72 sm:mt-2 sm:line-clamp-3 sm:text-sm sm:leading-6 md:text-[15px]">
           {product.description}
         </p>
 
         <Link
           href={product.href}
-          className="mt-5 inline-flex h-11 w-fit items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-bold text-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-cyan-400 hover:text-white"
+          className="mt-4 inline-flex h-10 w-fit items-center justify-center gap-2 rounded-full bg-white px-4 text-sm font-bold text-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-cyan-400 hover:text-white sm:mt-5 sm:h-11 sm:px-5"
         >
           Explore
           <FiArrowUpRight />

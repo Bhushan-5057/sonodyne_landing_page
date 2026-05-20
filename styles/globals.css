@@ -137,4 +137,24 @@ input {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+} 
+
+@media (max-width: 425px) {
+  .product-stack-stage {
+    height: 460px !important;
+    padding-top: 12px;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 375px) {
+  .product-stack-stage {
+    height: 440px !important;
+  }
+}
+
+@media (max-width: 320px) {
+  .product-stack-stage {
+    height: 420px !important;
+  }
 }
